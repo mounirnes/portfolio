@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monir Portfolio</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-blob"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+        <aside class="sidebar">
+
+            <div>
+
+                <!-- PROFILE -->
+                <div class="profile">
+
+                    <h1>MONIR</h1>
+
+                    <h3>Full Stack Developer</h3>
+
+                    <p>
+                        I create modern websites,
+                        backend systems and premium
+                        interactive web experiences.
+                    </p>
+
+                </div>
+
+                <!-- NAVIGATION -->
+                <nav>
+
+                    <a href="#about">
+                        <span></span>
+                        About Me
+                    </a>
+
+                    <a href="#skills">
+                        <span></span>
+                        Skills
+                    </a>
+
+                    <a href="#hobbies">
+                        <span></span>
+                        Soft Skills & Loisirs
+                    </a>
+
+                    <a href="#projects">
+                        <span></span>
+                        Projects
+                    </a>
+
+                    <a href="#contact">
+                        <span></span>
+                        Contact Me
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- BOTTOM -->
+            <div class="bottom">
+
+                <!-- SOCIAL MEDIA -->
+                <div class="socials">
+
+                    <a href="https://linkedin.com" target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://instagram.com" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="https://x.com" target="_blank">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="https://github.com" target="_blank">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                </div>
+
+                <!-- DARK LIGHT BUTTON -->
+                <button id="themeToggle" class="theme-btn">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- RIGHT SIDE -->
+        <main class="content">
+
+            <!-- ABOUT -->
+            <section id="about" class="card">
+
+                <h2>About Me</h2>
+
+                <p>
+                    Passionate Full Stack Developer focused on
+                    creating scalable backend systems,
+                    smooth interfaces and powerful digital experiences.
+                </p>
+
+                <p>
+                    I enjoy transforming creative ideas into
+                    premium and interactive applications.
+                </p>
+
+            </section>
+
+            <!-- SKILLS -->
+            <section id="skills" class="card">
+
+                <h2>Skills</h2>
+
+                <div class="skills-grid">
+
+                    <div class="skill">HTML</div>
+                    <div class="skill">CSS</div>
+                    <div class="skill">JavaScript</div>
+                    <div class="skill">Laravel</div>
+                    <div class="skill">PHP</div>
+                    <div class="skill">MySQL</div>
+                    <div class="skill">MongoDB</div>
+                    <div class="skill">Python</div>
+
+                </div>
+
+            </section>
+
+            <!-- HOBBIES -->
+            <section id="hobbies" class="card">
+
+                <h2>Soft Skills & Loisirs</h2>
+
+                <div class="list">
+
+                    <div>✔ Leadership</div>
+                    <div>✔ Communication</div>
+                    <div>✔ Team Work</div>
+                    <div>✔ Fast Learning</div>
+                    <div>✔ Problem Solving</div>
+                    <div>✔ Gaming</div>
+                    <div>✔ UI/UX Design</div>
+                    <div>✔ Tech Exploration</div>
+
+                </div>
+
+            </section>
+
+            <!-- PROJECTS -->
+            <section id="projects" class="card">
+
+                <h2>Projects</h2>
+
+                <div class="project">
+
+                    <h3>Automation Dashboard</h3>
+
+                    <p>
+                        Browser automation dashboard with
+                        modern management tools.
+                    </p>
+
+                </div>
+
+                <div class="project">
+
+                    <h3>Modern Portfolio</h3>
+
+                    <p>
+                        Interactive futuristic portfolio
+                        with advanced UI animations.
+                    </p>
+
+                </div>
+
+                <div class="project">
+
+                    <h3>Client Management System</h3>
+
+                    <p>
+                        Full CRUD application using
+                        Laravel and MySQL.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- CONTACT -->
+            <section id="contact" class="card">
+
+                <h2>Contact Me</h2>
+
+                <form>
+
+                    <input type="text" placeholder="Your Name">
+
+                    <input type="email" placeholder="Your Email">
+
+                    <textarea placeholder="Your Message"></textarea>
+
+                    <button type="submit">
+
+                        Send Message
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        /* =========================
+           CURSOR
+        ========================= */
+
+        const dot = document.querySelector(".cursor-dot");
+        const blob = document.querySelector(".cursor-blob");
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        let blobX = 0;
+        let blobY = 0;
+
+        document.addEventListener("mousemove", (e) => {
+
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            dot.style.left = mouseX + "px";
+            dot.style.top = mouseY + "px";
+
+        });
+
+        function animateBlob() {
+
+            blobX += (mouseX - blobX) * 0.08;
+            blobY += (mouseY - blobY) * 0.08;
+
+            blob.style.left = blobX + "px";
+            blob.style.top = blobY + "px";
+
+            requestAnimationFrame(animateBlob);
+
+        }
+
+        animateBlob();
+
+        /* =========================
+           MAGNETIC EFFECT
+        ========================= */
+
+        const magneticItems =
+        document.querySelectorAll(
+        "a, button, .skill");
+
+        magneticItems.forEach(item => {
+
+            item.addEventListener("mousemove", (e) => {
+
+                const rect =
+                item.getBoundingClientRect();
+
+                const x =
+                e.clientX - rect.left -
+                rect.width / 2;
+
+                const y =
+                e.clientY - rect.top -
+                rect.height / 2;
+
+                item.style.transform =
+                `translate(${x * 0.15}px,
+                ${y * 0.15}px)`;
+
+            });
+
+            item.addEventListener("mouseleave", () => {
+
+                item.style.transform =
+                "translate(0px,0px)";
+
+            });
+
+        });
+
+        /* =========================
+           DARK / LIGHT MODE
+        ========================= */
+
+        const toggle =
+        document.getElementById("themeToggle");
+
+        toggle.addEventListener("click", () => {
+
+            document.body.classList.toggle("light");
+
+            if(document.body.classList.contains("light")){
+
+                toggle.innerHTML =
+                '<i class="fa-solid fa-sun"></i>';
+
+            }else{
+
+                toggle.innerHTML =
+                '<i class="fa-solid fa-moon"></i>';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

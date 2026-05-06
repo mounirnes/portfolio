@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Cursor</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    cursor:none;
+}
+
+body{
+    background:#050816;
+    overflow:hidden;
+    height:100vh;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* TEXT */
+
+h1{
+    font-size:70px;
+    letter-spacing:3px;
+    position:relative;
+    z-index:2;
+}
+
+/* MAIN CURSOR */
+
+.cursor{
+    width:20px;
+    height:20px;
+    background:white;
+    border-radius:50%;
+    position:fixed;
+    pointer-events:none;
+    z-index:9999;
+    mix-blend-mode:difference;
+}
+
+/* OUTER RING */
+
+.cursor-ring{
+    width:80px;
+    height:80px;
+    border:2px solid rgba(255,255,255,0.3);
+    border-radius:50%;
+    position:fixed;
+    pointer-events:none;
+    z-index:9998;
+    transition:transform 0.15s ease;
+    backdrop-filter:blur(2px);
+}
+
+/* TRAIL */
+
+.trail{
+    width:10px;
+    height:10px;
+    background:cyan;
+    position:fixed;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:9997;
+    opacity:0.8;
+    animation:fade 0.7s linear forwards;
+}
+
+@keyframes fade{
+    to{
+        transform:scale(0);
+        opacity:0;
+    }
+}
+
+/* GLOW */
+
+.glow{
+    position:fixed;
+    width:250px;
+    height:250px;
+    background:radial-gradient(circle,
+    rgba(0,255,255,0.25) 0%,
+    transparent 70%);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:1;
+}
+
+a{
+    position:absolute;
+    bottom:80px;
+    color:cyan;
+    font-size:25px;
+    text-decoration:none;
+    z-index:5;
+}
+
+.hovered{
+    transform:scale(1.8);
+    background:cyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="cursor-ring"></div>
+<div class="cursor"></div>
+
+<h1>MONIR PORTFOLIO</h1>
+
+<a href="#">Explore</a>
+
+<script>
+
+const cursor = document.querySelector(".cursor");
+const ring = document.querySelector(".cursor-ring");
+const glow = document.querySelector(".glow");
+
+let mouseX = 0;
+let mouseY = 0;
+
+let ringX = 0;
+let ringY = 0;
+
+document.addEventListener("mousemove",(e)=>{
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursor.style.left = mouseX + "px";
+    cursor.style.top = mouseY + "px";
+
+    glow.style.left = mouseX + "px";
+    glow.style.top = mouseY + "px";
+
+    /* CREATE TRAIL */
+
+    const trail = document.createElement("div");
+    trail.className = "trail";
+
+    trail.style.left = mouseX + "px";
+    trail.style.top = mouseY + "px";
+
+    document.body.appendChild(trail);
+
+    setTimeout(()=>{
+        trail.remove();
+    },700);
+
+});
+
+/* SMOOTH RING FOLLOW */
+
+function animateRing(){
+
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+
+    ring.style.left = ringX - 40 + "px";
+    ring.style.top = ringY - 40 + "px";
+
+    requestAnimationFrame(animateRing);
+}
+
+animateRing();
+
+/* HOVER EFFECT */
+
+document.querySelectorAll("a, button").forEach(el=>{
+
+    el.addEventListener("mouseenter",()=>{
+        ring.classList.add("hovered");
+    });
+
+    el.addEventListener("mouseleave",()=>{
+        ring.classList.remove("hovered");
+    });
+
+});
+
+</script>
+
+</body>
+</html>
